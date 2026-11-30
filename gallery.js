@@ -1,5 +1,5 @@
-import { displayText, escape } from './views.js?v=7a0b32983525';
-import { ProjectSheets } from './sheets.js?v=7a0b32983525';
+import { displayText, escape } from './views.js?v=2bcc40d2da7d';
+import { ProjectSheets } from './sheets.js?v=2bcc40d2da7d';
 
 const retry = '<p class="sheet-status" role="status"></p><button type="button" class="sheet-tool" data-retry-sheet hidden>Повторить загрузку листа</button>';
 const failure = 'Не удалось загрузить лист. Вы можете повторить попытку или открыть PDF проекта.';
