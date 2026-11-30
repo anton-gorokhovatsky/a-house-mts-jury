@@ -1,8 +1,8 @@
-import { backend } from './config.js?v=2bcc40d2da7d';
-import { cabinetMarkup, displayText, catalogueContent, headerContent, projectsId, signInContent, workContent, workNavigation, regulationsDocument } from './views.js?v=2bcc40d2da7d';
-import { FinalVoting } from './voting.js?v=2bcc40d2da7d';
-import { FinalGallery } from './gallery.js?v=2bcc40d2da7d';
-import { rankingContent, rankingRows } from './ranking.js?v=2bcc40d2da7d';
+import { backend } from './config.js?v=7a34a641a222';
+import { cabinetMarkup, displayText, catalogueContent, headerContent, projectsId, signInContent, workContent, workNavigation, regulationsDocument } from './views.js?v=7a34a641a222';
+import { FinalVoting } from './voting.js?v=7a34a641a222';
+import { FinalGallery } from './gallery.js?v=7a34a641a222';
+import { rankingContent, rankingRows } from './ranking.js?v=7a34a641a222';
 
 const cabinet = document.querySelector('#cabinet');
 const formOptions = { logo: './logo.svg', method: 'dialog', action: '#' };
@@ -186,6 +186,7 @@ async function openCabinet() {
     voting = sheet;
     gallery = new FinalGallery(authorizedRequest);
     showCatalogue();
+    settleCatalogueAnchor();
   } catch {
     if (epoch === sessionEpoch) sessionNotice('Не удалось загрузить кабинет. Можно повторить попытку.', true);
   }
@@ -260,6 +261,28 @@ function scrollToProjects(projects, animate = false) {
   const smooth = animate && matchMedia('(prefers-reduced-motion: no-preference)').matches;
   projects.focus({ preventScroll: true });
   projects.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+}
+
+function settleCatalogueAnchor() {
+  const target = document.activeElement;
+  const header = cabinet.querySelector('.masthead[data-sticky]');
+  if (!header || document.fonts.status !== 'loading' ||
+      !target?.matches('#' + projectsId + ', .project-list .work-link')) return;
+
+  // Fonts can shift the content above an anchor after the initial layout.
+  const interaction = new AbortController();
+  const stop = () => interaction.abort();
+  for (const type of ['pointerdown', 'wheel', 'touchmove', 'keydown']) {
+    window.addEventListener(type, stop, { once: true, passive: true, signal: interaction.signal });
+  }
+  const reveal = () => {
+    if (!interaction.signal.aborted && document.activeElement === target) {
+      measureMasthead(header);
+      target.scrollIntoView({ block: target.id === projectsId ? 'start' : 'nearest', behavior: 'instant' });
+    }
+    stop();
+  };
+  void document.fonts.ready.then(() => requestAnimationFrame(reveal));
 }
 
 function catalogueRoute() {
@@ -465,7 +488,7 @@ async function openPdf(work, button) {
 cabinet.addEventListener('focusin', event => {
   const header = cabinet.querySelector('.masthead[data-sticky]');
   const control = event.target;
-  if (!header || !control.closest('main') || control.closest('dialog')) return;
+  if (!header || control.id === projectsId || !control.closest('main') || control.closest('dialog')) return;
   requestAnimationFrame(() => {
     if (!header.isConnected || document.activeElement !== control) return;
     const target = control.closest('label') || control;

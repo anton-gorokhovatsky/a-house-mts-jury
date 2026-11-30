@@ -1,4 +1,4 @@
-import { russianSpacing, typesetText } from './typography.js?v=2bcc40d2da7d';
+import { russianSpacing, typesetText } from './typography.js?v=7a34a641a222';
 
 export const displayText = russianSpacing;
 export const cabinetMarkup = html => typesetText(html, { formatFormText: true });
@@ -58,7 +58,7 @@ export function headerContent({ logo = '/logo.svg', method = 'post', action = '/
   const link = (href, name, current) => '<a href="' + href + '"' + (section === current ? ' aria-current="page"' : '') + '>' + name + '</a>';
   const menu = section ? '<nav aria-label="Меню жюри">' + link('#' + projectsId, 'Проекты участников', 'works') +
     (showRanking ? link('#rating', 'Мой рейтинг работ', 'rating') : '') + '</nav>' : '';
-  const sticky = section === 'work' || section === 'rating';
+  const sticky = section === 'works';
   return '<header class="masthead"' + (sticky ? ' data-sticky' : '') +
     '><div class="wrap masthead-inner"><img src="' + logo +
     '" width="320" alt="МТС и A–House">' + menu + '<form method="' + method + '" action="' + action +
