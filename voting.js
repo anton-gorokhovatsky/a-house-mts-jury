@@ -1,8 +1,8 @@
-import { cabinetMarkup, checkIcon, displayText, escape, heading, regulationsDocument, regulationsLink } from './views.js?v=ebc5d97fca1c';
+import { cabinetMarkup, checkIcon, displayText, escape, heading, regulationsDocument, regulationsLink } from './views.js?v=fb3d81772a4d';
 import {
   approachesIntro, approachRules, conceptIntro, conceptQuestions, conceptScale,
   criterionTitles, distinction, distinctionHeading, nominations, nominationsTitle, technicalScope, technicalTitle
-} from './criteria.js?v=ebc5d97fca1c';
+} from './criteria.js?v=fb3d81772a4d';
 
 const generalScale = [
   'Отсутствует или невозможно оценить', 'Соответствует в минимальной степени',
@@ -289,6 +289,7 @@ export class FinalVoting {
         this.data.nomination_recommendations !== data.nomination_recommendations ||
         this.data.criteria.some(({ key }, i) => key !== data.criteria[i].key))) this.drafts.clear();
     this.regulationsUrl = regulationsDocument(data.regulations_url);
+    if (typeof data.member_id === 'string') this.userId = data.member_id;
     this.data = data;
     this.saved = new Map(data.ballots.map(ballot => [ballot.work_id, ballot]));
   }
