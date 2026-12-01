@@ -1,4 +1,4 @@
-import { cabinetMarkup, escape, heading, projectsId, workNumber } from './views.js?v=fb3d81772a4d';
+import { cabinetMarkup, escape, heading, projectsId, workNumber } from './views.js?v=bf11d380ffec';
 
 function columnTitle(criterion) {
   if (criterion.key === 'concept') return 'Концепция';
