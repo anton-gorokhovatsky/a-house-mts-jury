@@ -1,8 +1,8 @@
-import { cabinetMarkup, checkIcon, displayText, escape, heading, regulationsDocument } from './views.js?v=7a34a641a222';
+import { cabinetMarkup, checkIcon, displayText, escape, heading, regulationsDocument, regulationsLink } from './views.js?v=ebc5d97fca1c';
 import {
   approachesIntro, approachRules, conceptIntro, conceptQuestions, conceptScale,
   criterionTitles, distinction, distinctionHeading, nominations, nominationsTitle, technicalScope, technicalTitle
-} from './criteria.js?v=7a34a641a222';
+} from './criteria.js?v=ebc5d97fca1c';
 
 const generalScale = [
   'Отсутствует или невозможно оценить', 'Соответствует в минимальной степени',
@@ -176,8 +176,7 @@ function field(criterion, position, answers, standardScale, updated, regulations
     ? scaleDetails(technical ? 'Подробнее о критерии' : 'Шкала реализуемости', scale, {
       intro: technical ? [weightNote, 'Комплексный, расширенный критерий. ' + feasibilityNote] : [feasibilityNote],
       notes: feasibilityDetails,
-      source: regulationsUrl ? '<a data-regulations href="' + escape(regulationsUrl) +
-        '" target="_blank" rel="noopener noreferrer">Положение о работе жюри, п. 7.4</a>' : ''
+      source: regulationsUrl ? regulationsLink('Положение о работе жюри, п. 7.4') : ''
     })
     : criterion.key === 'concept' ? conceptGuide(weightNote) : '';
   const controls = '<div class="score-choices">' + choices + '</div>' + site;
@@ -347,7 +346,7 @@ export class FinalVoting {
     const message = draft.message ?? (saved ? 'Оценка сохранена.' : '');
     const rules = this.regulationsUrl;
     const rulesLink = rules
-      ? '<a class="ballot-rules" data-regulations href="' + escape(rules) + '" target="_blank" rel="noopener noreferrer">Положение о работе жюри</a>' : '';
+      ? regulationsLink('Положение о работе жюри', 'ballot-rules') : '';
     region.innerHTML = cabinetMarkup(heading(updated ? 'Оценка работы' : 'Ваша оценка', 2) +
       (closed ? '<p class="ballot-note">Голосование закрыто.</p>' : '') +
       (updated ? '' : scaleDetails('Как выставлять баллы', standardScale)) +
