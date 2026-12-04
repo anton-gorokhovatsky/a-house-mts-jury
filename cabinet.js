@@ -1,8 +1,9 @@
-import { backend } from './config.js?v=bf11d380ffec';
-import { cabinetMarkup, displayText, catalogueContent, headerContent, projectsId, signInContent, workContent, workNavigation, regulationsHref } from './views.js?v=bf11d380ffec';
-import { FinalVoting } from './voting.js?v=bf11d380ffec';
-import { FinalGallery } from './gallery.js?v=bf11d380ffec';
-import { rankingContent, rankingRows } from './ranking.js?v=bf11d380ffec';
+import { backend } from './config.js?v=840b7a473d9e';
+import { cabinetMarkup, displayText, catalogueContent, headerContent, projectsId, signInContent, workContent, workNavigation, regulationsHref } from './views.js?v=840b7a473d9e';
+import { FinalVoting } from './voting.js?v=840b7a473d9e';
+import { FinalGallery } from './gallery.js?v=840b7a473d9e';
+import { rankingContent, rankingRows } from './ranking.js?v=840b7a473d9e';
+import { loginAttemptTag } from './login-attempt.js?v=840b7a473d9e';
 
 const cabinet = document.querySelector('#cabinet');
 const formOptions = { logo: './logo.svg', method: 'dialog', action: '#' };
@@ -34,11 +35,12 @@ function readSession() {
   return null;
 }
 
-function request(route, { method = 'GET', token, body, range, signal = AbortSignal.timeout(12000) } = {}) {
+function request(route, { method = 'GET', token, body, range, loginAttempt, signal = AbortSignal.timeout(12000) } = {}) {
   const headers = { apikey: backend.publishableKey };
   if (token) headers.authorization = 'Bearer ' + token;
   if (range) headers.range = range;
   if (body) headers['content-type'] = 'application/json';
+  if (loginAttempt) headers['x-client-info'] = loginAttempt;
   return fetch(backend.origin + route, {
     method, headers, signal, credentials: 'omit', cache: 'no-store', redirect: 'error',
     body: body ? JSON.stringify(body) : undefined
@@ -127,12 +129,13 @@ function signInError(form, message, field) {
 }
 
 async function passwordSession(email, password) {
+  const match = /^(jury-[0-9]{2})@jury\.example\.com$/i.exec(email);
+  const loginAttempt = match ? await loginAttemptTag(match[1]).catch(() => undefined) : undefined;
   const grant = address => request('/auth/v1/token?grant_type=password', {
-    method: 'POST',
+    method: 'POST', loginAttempt,
     body: { email: address, password }
   });
   const primary = await grant(email);
-  const match = /^(jury-[0-9]{2})@jury\.example\.com$/i.exec(email);
   if (!match || ![400, 401, 403].includes(primary.status)) return primary;
   const problem = await primary.json().catch(() => null);
   if ((problem?.error_code ?? problem?.code) !== 'invalid_credentials') return primary;

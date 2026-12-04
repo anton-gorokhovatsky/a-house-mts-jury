@@ -1,8 +1,8 @@
-import { cabinetMarkup, checkIcon, displayText, escape, heading, regulationsDocument, regulationsLink } from './views.js?v=bf11d380ffec';
+import { cabinetMarkup, checkIcon, displayText, escape, heading, regulationsDocument, regulationsLink } from './views.js?v=840b7a473d9e';
 import {
   approachesIntro, approachRules, conceptIntro, conceptQuestions, conceptScale,
   criterionTitles, distinction, distinctionHeading, nominations, nominationsTitle, technicalScope, technicalTitle
-} from './criteria.js?v=bf11d380ffec';
+} from './criteria.js?v=840b7a473d9e';
 
 const generalScale = [
   'Отсутствует или невозможно оценить', 'Соответствует в минимальной степени',
