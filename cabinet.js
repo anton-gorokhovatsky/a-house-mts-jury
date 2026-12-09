@@ -1,9 +1,9 @@
-import { backend } from './config.js?v=840b7a473d9e';
-import { cabinetMarkup, displayText, catalogueContent, headerContent, projectsId, signInContent, workContent, workNavigation, regulationsHref } from './views.js?v=840b7a473d9e';
-import { FinalVoting } from './voting.js?v=840b7a473d9e';
-import { FinalGallery } from './gallery.js?v=840b7a473d9e';
-import { rankingContent, rankingRows } from './ranking.js?v=840b7a473d9e';
-import { loginAttemptTag } from './login-attempt.js?v=840b7a473d9e';
+import { backend } from './config.js?v=aa369668f485';
+import { cabinetMarkup, displayText, catalogueContent, headerContent, projectsId, signInContent, workContent, workNavigation, regulationsHref } from './views.js?v=aa369668f485';
+import { FinalVoting } from './voting.js?v=aa369668f485';
+import { FinalGallery } from './gallery.js?v=aa369668f485';
+import { rankingContent, rankingRows } from './ranking.js?v=aa369668f485';
+import { loginAttemptTag } from './login-attempt.js?v=aa369668f485';
 
 const cabinet = document.querySelector('#cabinet');
 const formOptions = { logo: './logo.svg', method: 'dialog', action: '#' };
