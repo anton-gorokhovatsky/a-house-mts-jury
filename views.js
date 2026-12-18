@@ -1,4 +1,4 @@
-import { russianSpacing, typesetText } from './typography.js?v=a333a5934969';
+import { russianSpacing, typesetText } from './typography.js?v=8ddc89f0e80d';
 
 export const displayText = russianSpacing;
 export const cabinetMarkup = html => typesetText(html, { formatFormText: true });

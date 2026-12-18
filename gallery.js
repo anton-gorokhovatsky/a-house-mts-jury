@@ -1,5 +1,5 @@
-import { displayText, escape } from './views.js?v=a333a5934969';
-import { ProjectSheets } from './sheets.js?v=a333a5934969';
+import { displayText, escape } from './views.js?v=8ddc89f0e80d';
+import { ProjectSheets } from './sheets.js?v=8ddc89f0e80d';
 
 const retry = '<p class="sheet-status" role="status"></p><button type="button" class="sheet-tool" data-retry-sheet hidden>Повторить загрузку листа</button>';
 const failure = 'Не удалось загрузить лист. Вы можете повторить попытку или открыть PDF проекта.';
@@ -127,8 +127,8 @@ function bindViewer(dialog, step) {
 }
 
 export class FinalGallery {
-  constructor(request) {
-    this.request = request;
+  constructor(pdfs) {
+    this.pdfs = pdfs;
   }
 
   mount(region, work) {
@@ -231,7 +231,7 @@ export class FinalGallery {
       visible.disconnect();
       for (const button of previews.keys()) releasePreview(button);
       reader?.close();
-      const book = new ProjectSheets(work, this.request);
+      const book = new ProjectSheets(work, this.pdfs);
       reader = book;
       status(region, 'Загружаем листы…');
       if (dialog.open) status(layout, 'Загружаем лист…');
