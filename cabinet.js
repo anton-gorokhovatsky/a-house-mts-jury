@@ -1,10 +1,10 @@
-import { backend } from './config.js?v=8ddc89f0e80d';
-import { cabinetMarkup, displayText, catalogueContent, headerContent, projectsId, signInContent, workContent, workNavigation, regulationsHref } from './views.js?v=8ddc89f0e80d';
-import { FinalVoting } from './voting.js?v=8ddc89f0e80d';
-import { FinalGallery } from './gallery.js?v=8ddc89f0e80d';
-import { SessionPdfs } from './sheets.js?v=8ddc89f0e80d';
-import { rankingContent, rankingRows } from './ranking.js?v=8ddc89f0e80d';
-import { loginAttemptTag } from './login-attempt.js?v=8ddc89f0e80d';
+import { backend } from './config.js?v=b56a02b5058f';
+import { cabinetMarkup, displayText, catalogueContent, headerContent, projectsId, signInContent, workContent, workNavigation, regulationsHref } from './views.js?v=b56a02b5058f';
+import { FinalVoting } from './voting.js?v=b56a02b5058f';
+import { FinalGallery } from './gallery.js?v=b56a02b5058f';
+import { SessionPdfs } from './sheets.js?v=b56a02b5058f';
+import { rankingContent, rankingRows } from './ranking.js?v=b56a02b5058f';
+import { loginAttemptTag } from './login-attempt.js?v=b56a02b5058f';
 
 const cabinet = document.querySelector('#cabinet');
 const formOptions = { logo: './logo.svg', method: 'dialog', action: '#' };

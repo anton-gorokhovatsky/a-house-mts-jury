@@ -1,4 +1,4 @@
-import { russianSpacing, typesetText } from './typography.js?v=8ddc89f0e80d';
+import { russianSpacing, typesetText } from './typography.js?v=b56a02b5058f';
 
 export const displayText = russianSpacing;
 export const cabinetMarkup = html => typesetText(html, { formatFormText: true });
@@ -149,8 +149,8 @@ export function signInContent({ next = '', login = '', message = '', logo = '/lo
       <img src="` + logo + `" width="398" alt="МТС и A–House">
       <h1 id="contest">Меняя<br>привычное</h1>
       <div class="cover-subtitle">
-        <h2>Третий этап конкурса</h2>
-        <p>Оценка архитектурных концепций опор базовых станций связи</p>
+        <h2>Третий этап кон&shy;курса</h2>
+        <p>Оценка архитек&shy;турных концепций опор базовых станций связи</p>
       </div>
     </div>
   </section>

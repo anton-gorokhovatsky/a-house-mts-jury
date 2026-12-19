@@ -1,13 +1,13 @@
 @font-face {
   font-family: 'MTS Extended';
-  src: url('https://static.tildacdn.com/tild3437-3162-4530-b961-616430663737/MTSExtended-Regular.woff') format('woff');
+  src: url('./fonts/MTSExtended-Regular.woff') format('woff');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'MTS Compact';
-  src: url('https://static.tildacdn.com/tild3732-3834-4863-b263-373538393432/MTSCompact-Regular.woff') format('woff');
+  src: url('./fonts/MTSCompact-Regular.woff') format('woff');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -82,7 +82,17 @@ h1, h2 { font-family: var(--display-face); font-weight: 400; letter-spacing: nor
   line-height: .9;
   text-transform: uppercase;
 }
-.cover-subtitle { max-inline-size: calc(746 * var(--archive-unit)); margin: calc(176 * var(--archive-unit)) auto 0; text-transform: uppercase; }
+.cover-subtitle {
+  max-inline-size: calc(746 * var(--archive-unit));
+  margin: calc(176 * var(--archive-unit)) auto 0;
+  text-transform: uppercase;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+/* Both long words in MTS Compact fit on a line once the column reaches 10rem. */
+@container (inline-size < 10rem) {
+  .cover-subtitle { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: anywhere; }
+}
 .cover-subtitle h2 { font: 400 max(1.5rem, calc(60 * var(--archive-unit))) / 1 var(--body-face); }
 .cover-subtitle p {
   margin-block-start: calc(40 * var(--archive-unit));
